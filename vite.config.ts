@@ -26,26 +26,6 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
-
-          // Mirror built static bundle to docs/ so GitHub Pages ("Deploy from branch -> /docs")
-          // works without needing GitHub Actions workflow permissions.
-          const docsDir = path.resolve(__dirname, 'docs');
-          if (fs.existsSync(distDir)) {
-            fs.rmSync(docsDir, {recursive: true, force: true});
-            fs.mkdirSync(docsDir, {recursive: true});
-            const indexHtml = path.join(distDir, 'index.html');
-            const builtAssets = path.join(distDir, 'assets');
-            const nojekyll = path.join(distDir, '.nojekyll');
-            if (fs.existsSync(indexHtml)) {
-              fs.copyFileSync(indexHtml, path.join(docsDir, 'index.html'));
-            }
-            if (fs.existsSync(builtAssets)) {
-              fs.cpSync(builtAssets, path.join(docsDir, 'assets'), {recursive: true, force: true});
-            }
-            if (fs.existsSync(nojekyll)) {
-              fs.copyFileSync(nojekyll, path.join(docsDir, '.nojekyll'));
-            }
-          }
         },
       },
     ],
